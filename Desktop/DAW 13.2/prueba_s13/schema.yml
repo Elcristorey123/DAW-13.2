@@ -1,0 +1,1685 @@
+openapi: 3.0.3
+info:
+  title: API Biblioteca UNCP + TecnoMarket Perú
+  version: 1.0.0
+  description: Práctica Semana 13 - DRF (IS093A)
+paths:
+  /api/libros/:
+    get:
+      operationId: api_libros_list
+      description: |-
+        CRUD de libros.
+        - Lectura: público (con throttling).
+        - Escritura: solo admin.
+      parameters:
+      - in: query
+        name: año__gte
+        schema:
+          type: integer
+      - in: query
+        name: año__lte
+        schema:
+          type: integer
+      - in: query
+        name: categoria
+        schema:
+          type: string
+      - in: query
+        name: disponible
+        schema:
+          type: boolean
+      - name: ordering
+        required: false
+        in: query
+        description: Which field to use when ordering the results.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: search
+        required: false
+        in: query
+        description: A search term.
+        schema:
+          type: string
+      tags:
+      - api
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedLibroList'
+          description: ''
+    post:
+      operationId: api_libros_create
+      description: |-
+        CRUD de libros.
+        - Lectura: público (con throttling).
+        - Escritura: solo admin.
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Libro'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Libro'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Libro'
+        required: true
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Libro'
+          description: ''
+  /api/libros/{id}/:
+    get:
+      operationId: api_libros_retrieve
+      description: |-
+        CRUD de libros.
+        - Lectura: público (con throttling).
+        - Escritura: solo admin.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this libro.
+        required: true
+      tags:
+      - api
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Libro'
+          description: ''
+    put:
+      operationId: api_libros_update
+      description: |-
+        CRUD de libros.
+        - Lectura: público (con throttling).
+        - Escritura: solo admin.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this libro.
+        required: true
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Libro'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Libro'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Libro'
+        required: true
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Libro'
+          description: ''
+    patch:
+      operationId: api_libros_partial_update
+      description: |-
+        CRUD de libros.
+        - Lectura: público (con throttling).
+        - Escritura: solo admin.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this libro.
+        required: true
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedLibro'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedLibro'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedLibro'
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Libro'
+          description: ''
+    delete:
+      operationId: api_libros_destroy
+      description: |-
+        CRUD de libros.
+        - Lectura: público (con throttling).
+        - Escritura: solo admin.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this libro.
+        required: true
+      tags:
+      - api
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/prestamos/:
+    get:
+      operationId: api_prestamos_list
+      description: |-
+        Gestión de préstamos.
+        - Crear: bibliotecario/admin.
+        - Consultar: propietario o admin.
+        - Devolver: bibliotecario/admin.
+      parameters:
+      - name: ordering
+        required: false
+        in: query
+        description: Which field to use when ordering the results.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: search
+        required: false
+        in: query
+        description: A search term.
+        schema:
+          type: string
+      tags:
+      - api
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedPrestamoList'
+          description: ''
+    post:
+      operationId: api_prestamos_create
+      description: |-
+        Gestión de préstamos.
+        - Crear: bibliotecario/admin.
+        - Consultar: propietario o admin.
+        - Devolver: bibliotecario/admin.
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Prestamo'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Prestamo'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Prestamo'
+        required: true
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Prestamo'
+          description: ''
+  /api/prestamos/{id}/:
+    get:
+      operationId: api_prestamos_retrieve
+      description: |-
+        Gestión de préstamos.
+        - Crear: bibliotecario/admin.
+        - Consultar: propietario o admin.
+        - Devolver: bibliotecario/admin.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this prestamo.
+        required: true
+      tags:
+      - api
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Prestamo'
+          description: ''
+    put:
+      operationId: api_prestamos_update
+      description: |-
+        Gestión de préstamos.
+        - Crear: bibliotecario/admin.
+        - Consultar: propietario o admin.
+        - Devolver: bibliotecario/admin.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this prestamo.
+        required: true
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Prestamo'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Prestamo'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Prestamo'
+        required: true
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Prestamo'
+          description: ''
+    patch:
+      operationId: api_prestamos_partial_update
+      description: |-
+        Gestión de préstamos.
+        - Crear: bibliotecario/admin.
+        - Consultar: propietario o admin.
+        - Devolver: bibliotecario/admin.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this prestamo.
+        required: true
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedPrestamo'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedPrestamo'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedPrestamo'
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Prestamo'
+          description: ''
+    delete:
+      operationId: api_prestamos_destroy
+      description: |-
+        Gestión de préstamos.
+        - Crear: bibliotecario/admin.
+        - Consultar: propietario o admin.
+        - Devolver: bibliotecario/admin.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this prestamo.
+        required: true
+      tags:
+      - api
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/prestamos/{id}/devolver/:
+    post:
+      operationId: api_prestamos_devolver_create
+      description: |-
+        Gestión de préstamos.
+        - Crear: bibliotecario/admin.
+        - Consultar: propietario o admin.
+        - Devolver: bibliotecario/admin.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this prestamo.
+        required: true
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Prestamo'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Prestamo'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Prestamo'
+        required: true
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Prestamo'
+          description: ''
+  /api/prestamos/vencidos/:
+    get:
+      operationId: api_prestamos_vencidos_retrieve
+      description: |-
+        Gestión de préstamos.
+        - Crear: bibliotecario/admin.
+        - Consultar: propietario o admin.
+        - Devolver: bibliotecario/admin.
+      tags:
+      - api
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Prestamo'
+          description: ''
+  /api/tienda/categorias/:
+    get:
+      operationId: api_tienda_categorias_list
+      parameters:
+      - name: ordering
+        required: false
+        in: query
+        description: Which field to use when ordering the results.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: search
+        required: false
+        in: query
+        description: A search term.
+        schema:
+          type: string
+      tags:
+      - api
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedCategoriaTiendaList'
+          description: ''
+    post:
+      operationId: api_tienda_categorias_create
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CategoriaTienda'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/CategoriaTienda'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/CategoriaTienda'
+        required: true
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CategoriaTienda'
+          description: ''
+  /api/tienda/categorias/{id}/:
+    get:
+      operationId: api_tienda_categorias_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this categoria.
+        required: true
+      tags:
+      - api
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CategoriaTienda'
+          description: ''
+    put:
+      operationId: api_tienda_categorias_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this categoria.
+        required: true
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CategoriaTienda'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/CategoriaTienda'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/CategoriaTienda'
+        required: true
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CategoriaTienda'
+          description: ''
+    patch:
+      operationId: api_tienda_categorias_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this categoria.
+        required: true
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedCategoriaTienda'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedCategoriaTienda'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedCategoriaTienda'
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CategoriaTienda'
+          description: ''
+    delete:
+      operationId: api_tienda_categorias_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this categoria.
+        required: true
+      tags:
+      - api
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/tienda/productos/:
+    get:
+      operationId: api_tienda_productos_list
+      parameters:
+      - in: query
+        name: categoria
+        schema:
+          type: integer
+      - in: query
+        name: disponible
+        schema:
+          type: boolean
+      - name: ordering
+        required: false
+        in: query
+        description: Which field to use when ordering the results.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: search
+        required: false
+        in: query
+        description: A search term.
+        schema:
+          type: string
+      tags:
+      - api
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedProductoList'
+          description: ''
+    post:
+      operationId: api_tienda_productos_create
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Producto'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Producto'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Producto'
+        required: true
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Producto'
+          description: ''
+  /api/tienda/productos/{id}/:
+    get:
+      operationId: api_tienda_productos_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this producto.
+        required: true
+      tags:
+      - api
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Producto'
+          description: ''
+    put:
+      operationId: api_tienda_productos_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this producto.
+        required: true
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Producto'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Producto'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Producto'
+        required: true
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Producto'
+          description: ''
+    patch:
+      operationId: api_tienda_productos_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this producto.
+        required: true
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedProducto'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedProducto'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedProducto'
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Producto'
+          description: ''
+    delete:
+      operationId: api_tienda_productos_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this producto.
+        required: true
+      tags:
+      - api
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/tienda/productos/{id}/resenas/:
+    get:
+      operationId: api_tienda_productos_resenas_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this producto.
+        required: true
+      tags:
+      - api
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Producto'
+          description: ''
+  /api/tienda/resenas/:
+    get:
+      operationId: api_tienda_resenas_list
+      parameters:
+      - name: ordering
+        required: false
+        in: query
+        description: Which field to use when ordering the results.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: search
+        required: false
+        in: query
+        description: A search term.
+        schema:
+          type: string
+      tags:
+      - api
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedResenaList'
+          description: ''
+    post:
+      operationId: api_tienda_resenas_create
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Resena'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Resena'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Resena'
+        required: true
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Resena'
+          description: ''
+  /api/tienda/resenas/{id}/:
+    get:
+      operationId: api_tienda_resenas_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this resena.
+        required: true
+      tags:
+      - api
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Resena'
+          description: ''
+    put:
+      operationId: api_tienda_resenas_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this resena.
+        required: true
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Resena'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Resena'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Resena'
+        required: true
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Resena'
+          description: ''
+    patch:
+      operationId: api_tienda_resenas_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this resena.
+        required: true
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedResena'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedResena'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedResena'
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Resena'
+          description: ''
+    delete:
+      operationId: api_tienda_resenas_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this resena.
+        required: true
+      tags:
+      - api
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/usuarios/:
+    get:
+      operationId: api_usuarios_list
+      description: |-
+        Vista de usuarios.
+        - Listar: solo admin.
+        - Detalle: propio o admin.
+        - /perfil/: perfil del usuario autenticado.
+      parameters:
+      - name: ordering
+        required: false
+        in: query
+        description: Which field to use when ordering the results.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: search
+        required: false
+        in: query
+        description: A search term.
+        schema:
+          type: string
+      tags:
+      - api
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedUsuarioPublicoList'
+          description: ''
+  /api/usuarios/{id}/:
+    get:
+      operationId: api_usuarios_retrieve
+      description: |-
+        Vista de usuarios.
+        - Listar: solo admin.
+        - Detalle: propio o admin.
+        - /perfil/: perfil del usuario autenticado.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this Usuario.
+        required: true
+      tags:
+      - api
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UsuarioPublico'
+          description: ''
+  /api/usuarios/perfil/:
+    get:
+      operationId: api_usuarios_perfil_retrieve
+      description: |-
+        Vista de usuarios.
+        - Listar: solo admin.
+        - Detalle: propio o admin.
+        - /perfil/: perfil del usuario autenticado.
+      tags:
+      - api
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UsuarioPublico'
+          description: ''
+components:
+  schemas:
+    Autor:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        nombre:
+          type: string
+          maxLength: 150
+        nacionalidad:
+          type: string
+          maxLength: 80
+        biografia:
+          type: string
+      required:
+      - id
+      - nombre
+    CalificacionEnum:
+      enum:
+      - 1
+      - 2
+      - 3
+      - 4
+      - 5
+      type: integer
+      description: |-
+        * `1` - 1
+        * `2` - 2
+        * `3` - 3
+        * `4` - 4
+        * `5` - 5
+    Categoria:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        nombre:
+          type: string
+          maxLength: 80
+      required:
+      - id
+      - nombre
+    CategoriaTienda:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        nombre:
+          type: string
+          maxLength: 80
+      required:
+      - id
+      - nombre
+    EstadoEnum:
+      enum:
+      - activo
+      - devuelto
+      - vencido
+      type: string
+      description: |-
+        * `activo` - Activo
+        * `devuelto` - Devuelto
+        * `vencido` - Vencido
+    Libro:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        url:
+          type: string
+          format: uri
+          readOnly: true
+        isbn:
+          type: string
+          maxLength: 20
+        titulo:
+          type: string
+          maxLength: 200
+        autor:
+          allOf:
+          - $ref: '#/components/schemas/Autor'
+          readOnly: true
+        autor_id:
+          type: integer
+          writeOnly: true
+        editorial:
+          type: string
+          maxLength: 120
+        año:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+        categoria:
+          allOf:
+          - $ref: '#/components/schemas/Categoria'
+          readOnly: true
+        categoria_id:
+          type: integer
+          writeOnly: true
+        stock:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+        disponible:
+          type: boolean
+          readOnly: true
+        estante:
+          type: string
+          maxLength: 20
+        piso:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+      required:
+      - autor
+      - autor_id
+      - año
+      - categoria
+      - categoria_id
+      - disponible
+      - editorial
+      - estante
+      - id
+      - isbn
+      - titulo
+      - url
+    PaginatedCategoriaTiendaList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/CategoriaTienda'
+    PaginatedLibroList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Libro'
+    PaginatedPrestamoList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Prestamo'
+    PaginatedProductoList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Producto'
+    PaginatedResenaList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Resena'
+    PaginatedUsuarioPublicoList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/UsuarioPublico'
+    PatchedCategoriaTienda:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        nombre:
+          type: string
+          maxLength: 80
+    PatchedLibro:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        url:
+          type: string
+          format: uri
+          readOnly: true
+        isbn:
+          type: string
+          maxLength: 20
+        titulo:
+          type: string
+          maxLength: 200
+        autor:
+          allOf:
+          - $ref: '#/components/schemas/Autor'
+          readOnly: true
+        autor_id:
+          type: integer
+          writeOnly: true
+        editorial:
+          type: string
+          maxLength: 120
+        año:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+        categoria:
+          allOf:
+          - $ref: '#/components/schemas/Categoria'
+          readOnly: true
+        categoria_id:
+          type: integer
+          writeOnly: true
+        stock:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+        disponible:
+          type: boolean
+          readOnly: true
+        estante:
+          type: string
+          maxLength: 20
+        piso:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+    PatchedPrestamo:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        usuario:
+          type: integer
+        usuario_nombre:
+          type: string
+          readOnly: true
+        libro:
+          type: integer
+        libro_titulo:
+          type: string
+          readOnly: true
+        fecha_prestamo:
+          type: string
+          format: date
+          readOnly: true
+        fecha_devolucion:
+          type: string
+          format: date
+        estado:
+          allOf:
+          - $ref: '#/components/schemas/EstadoEnum'
+          readOnly: true
+        dias_restantes:
+          type: integer
+          readOnly: true
+        multa:
+          type: number
+          format: double
+          readOnly: true
+    PatchedProducto:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        sku:
+          type: string
+          maxLength: 40
+        nombre:
+          type: string
+          maxLength: 200
+        precio:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,2})?$
+        descuento:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+          description: Porcentaje de 0 a 100
+        precio_con_descuento:
+          type: number
+          format: double
+          readOnly: true
+        stock:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+        disponible:
+          type: boolean
+          readOnly: true
+        especificaciones: {}
+        categoria:
+          allOf:
+          - $ref: '#/components/schemas/CategoriaTienda'
+          readOnly: true
+        categoria_id:
+          type: integer
+          writeOnly: true
+        rating_promedio:
+          type: string
+          readOnly: true
+    PatchedResena:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        producto:
+          type: integer
+        usuario:
+          type: integer
+          readOnly: true
+        calificacion:
+          allOf:
+          - $ref: '#/components/schemas/CalificacionEnum'
+          minimum: 0
+          maximum: 9223372036854775807
+        comentario:
+          type: string
+        fecha_creacion:
+          type: string
+          format: date-time
+          readOnly: true
+    Prestamo:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        usuario:
+          type: integer
+        usuario_nombre:
+          type: string
+          readOnly: true
+        libro:
+          type: integer
+        libro_titulo:
+          type: string
+          readOnly: true
+        fecha_prestamo:
+          type: string
+          format: date
+          readOnly: true
+        fecha_devolucion:
+          type: string
+          format: date
+        estado:
+          allOf:
+          - $ref: '#/components/schemas/EstadoEnum'
+          readOnly: true
+        dias_restantes:
+          type: integer
+          readOnly: true
+        multa:
+          type: number
+          format: double
+          readOnly: true
+      required:
+      - dias_restantes
+      - estado
+      - fecha_devolucion
+      - fecha_prestamo
+      - id
+      - libro
+      - libro_titulo
+      - multa
+      - usuario
+      - usuario_nombre
+    Producto:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        sku:
+          type: string
+          maxLength: 40
+        nombre:
+          type: string
+          maxLength: 200
+        precio:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,2})?$
+        descuento:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+          description: Porcentaje de 0 a 100
+        precio_con_descuento:
+          type: number
+          format: double
+          readOnly: true
+        stock:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+        disponible:
+          type: boolean
+          readOnly: true
+        especificaciones: {}
+        categoria:
+          allOf:
+          - $ref: '#/components/schemas/CategoriaTienda'
+          readOnly: true
+        categoria_id:
+          type: integer
+          writeOnly: true
+        rating_promedio:
+          type: string
+          readOnly: true
+      required:
+      - categoria
+      - categoria_id
+      - disponible
+      - id
+      - nombre
+      - precio
+      - precio_con_descuento
+      - rating_promedio
+      - sku
+    Resena:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        producto:
+          type: integer
+        usuario:
+          type: integer
+          readOnly: true
+        calificacion:
+          allOf:
+          - $ref: '#/components/schemas/CalificacionEnum'
+          minimum: 0
+          maximum: 9223372036854775807
+        comentario:
+          type: string
+        fecha_creacion:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - calificacion
+      - comentario
+      - fecha_creacion
+      - id
+      - producto
+      - usuario
+    TipoEnum:
+      enum:
+      - estudiante
+      - docente
+      - admin
+      type: string
+      description: |-
+        * `estudiante` - Estudiante
+        * `docente` - Docente
+        * `admin` - Administrador
+    UsuarioPublico:
+      type: object
+      description: 'Vista pública: solo nombre, tipo, carrera.'
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        username:
+          type: string
+          title: Nombre de usuario
+          description: 'Requerido. 150 carácteres como máximo. Únicamente letras,
+            dígitos y @/./+/-/_ '
+          pattern: ^[\w.@+-]+$
+          maxLength: 150
+        tipo:
+          $ref: '#/components/schemas/TipoEnum'
+        carrera:
+          type: string
+          maxLength: 100
+      required:
+      - id
+      - username
+  securitySchemes:
+    cookieAuth:
+      type: apiKey
+      in: cookie
+      name: sessionid
+    tokenAuth:
+      type: apiKey
+      in: header
+      name: Authorization
+      description: Token-based authentication with required prefix "Token"
